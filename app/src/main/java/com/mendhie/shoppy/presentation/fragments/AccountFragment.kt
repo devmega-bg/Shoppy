@@ -1,0 +1,33 @@
+package com.mendhie.shoppy.presentation.fragments
+
+import android.os.Bundle
+import android.util.Log
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import com.mendhie.shoppy.databinding.FragmentAccountBinding
+import com.mendhie.shoppy.presentation.viewmodels.UserViewModel
+import dagger.hilt.android.AndroidEntryPoint
+
+@AndroidEntryPoint
+class AccountFragment : Fragment() {
+    private val TAG = "AccountFrag"
+    lateinit var binding: FragmentAccountBinding
+    private val viewModel: UserViewModel by viewModels()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        viewModel.user.observe(this, {user -> Log.i(TAG, "onCreate: $user")})
+    }
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        // Inflate the layout for this fragment
+        binding = FragmentAccountBinding.inflate(layoutInflater, container, false)
+        return binding.root
+    }
+}
