@@ -10,7 +10,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class ProductViewModel @Inject constructor(val repo: StoreRepository, val cartRepository: CartRepository): ViewModel() {
+class ProductViewModel @Inject constructor(private val repo: StoreRepository, private val cartRepository: CartRepository): ViewModel() {
 
     fun getCategories() = repo.getCategories()
 

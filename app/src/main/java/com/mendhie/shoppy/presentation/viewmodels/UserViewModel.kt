@@ -12,8 +12,9 @@ import javax.inject.Inject
 
 @HiltViewModel
 class UserViewModel @Inject constructor(private val repo: StoreRepository): ViewModel() {
-    val userResponse: MutableLiveData<UserResponse> = repo.userData
-    val loginResponse: MutableLiveData<LoginResponse> = repo.loginData
+    val userResponse: MutableLiveData<UserResponse> = repo.getUserData()
+    val loginResponse: MutableLiveData<LoginResponse> = repo.getLoginData()
+
     val user = repo.getUserFromDb()
 
     fun signup(userFull: UserFull){
