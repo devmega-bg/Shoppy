@@ -5,21 +5,52 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import com.bumptech.glide.Glide
 import com.mendhie.shoppy.R
+import com.mendhie.shoppy.databinding.FragmentProductBinding
+import com.mendhie.shoppy.domain.models.Product
 
 
 class ProductFragment : Fragment() {
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-    }
+
+    private var _binding: FragmentProductBinding? = null
+    private val binding get() = _binding!!
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_product, container, false)
+
+        _binding = FragmentProductBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        val product = arguments?.getParcelable<Product>("product")
+        product?.let { bindProduct(it) }
+    }
+    private fun bindProduct(product: Product) {
+        binding.apply {
+
+            Glide.with(binding.root.context)
+                .load(product.image)
+                .into(imageProduct)
+            tvTitle.text = product.title
+            tvCategory.text = product.category
+            tvPrice.text = "$${"%,.2f".format(product.price)}"
+            tvDescription.text = product.description
+            ratingBar.rating = product.rating.rate.toFloat()
+            tvRatingCount.text = "(${product.rating.count} reviews)"
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 
 }

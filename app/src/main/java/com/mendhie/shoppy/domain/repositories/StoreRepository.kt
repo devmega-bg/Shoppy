@@ -116,6 +116,10 @@ class StoreRepository @Inject constructor(val dao: ShoppyDao, val scope: Corouti
         return dao.getProducts(category)
     }
 
+    fun getProductById(productId: String): Product{
+        return dao.getProductById(productId)
+    }
+
     private fun saveProductsToDb(products: List<Product>) {
         scope.launch {dao.insertProducts(*products.toTypedArray())}
     }

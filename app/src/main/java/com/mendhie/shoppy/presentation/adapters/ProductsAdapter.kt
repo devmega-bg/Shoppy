@@ -8,7 +8,7 @@ import com.mendhie.shoppy.databinding.ItemProductBinding
 import com.mendhie.shoppy.domain.models.Product
 import java.util.Locale
 
-class ProductsAdapter : RecyclerView.Adapter<ProductsAdapter.ProductItemViewHolder>() {
+class ProductsAdapter(val productListener: ProductListener) : RecyclerView.Adapter<ProductsAdapter.ProductItemViewHolder>() {
     var products = listOf<Product>()
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ProductItemViewHolder {
@@ -17,7 +17,7 @@ class ProductsAdapter : RecyclerView.Adapter<ProductsAdapter.ProductItemViewHold
     }
 
     override fun onBindViewHolder(holder: ProductItemViewHolder, position: Int) {
-        holder.bindView(products.get(position), position)
+        holder.bindView(products[position], position)
     }
 
     override fun getItemCount(): Int = products.size
@@ -30,9 +30,7 @@ class ProductsAdapter : RecyclerView.Adapter<ProductsAdapter.ProductItemViewHold
     inner class ProductItemViewHolder(val binding: ItemProductBinding): RecyclerView.ViewHolder(binding.root){
         fun bindView(product:Product, position: Int){
             binding.root.setOnClickListener {
-                //TODO val intent = Intent(it.context, ProductActivity::class.java)
-                //intent.putExtra("CATEGORY", name)
-                //TODO  it.context.startActivity(intent)
+                productListener.onProductClick(product)
             }
             binding.txtName.text = product.title.replaceFirstChar {
                 if (it.isLowerCase())
@@ -40,10 +38,20 @@ class ProductsAdapter : RecyclerView.Adapter<ProductsAdapter.ProductItemViewHold
                 else
                     it.toString()
             }
-            binding.txtPrice.text = "\u0024${product.price}"
+            binding.txtPrice.text = "$${product.price}"
             Glide.with(binding.root.context)
                 .load(product.image)
                 .into(binding.imgIcon)
+
+            binding.imgAdd.setOnClickListener{
+                productListener.addToCart(product)
+            }
         }
+    }
+
+    interface ProductListener {
+        fun onProductClick(product: Product)
+
+        fun addToCart(product: Product)
     }
 }

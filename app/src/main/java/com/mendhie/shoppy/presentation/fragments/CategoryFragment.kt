@@ -7,7 +7,9 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
+import com.google.android.material.snackbar.Snackbar
 import com.mendhie.shoppy.R
 import com.mendhie.shoppy.databinding.FragmentCategoryBinding
 import com.mendhie.shoppy.domain.models.Product
@@ -16,7 +18,7 @@ import com.mendhie.shoppy.presentation.viewmodels.ProductViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-class CategoryFragment : Fragment() {
+class CategoryFragment : Fragment(), ProductsAdapter.ProductListener {
     private lateinit var binding: FragmentCategoryBinding
     private lateinit var adapter: ProductsAdapter
     private val _tag = "CategoryAct"
@@ -40,7 +42,7 @@ class CategoryFragment : Fragment() {
 
         setIconImage(category)
 
-        adapter = ProductsAdapter()
+        adapter = ProductsAdapter(this)
         binding.lstProduct.layoutManager = GridLayoutManager(requireContext(), 2)
         binding.lstProduct.adapter = adapter
         getProducts()
@@ -68,6 +70,16 @@ class CategoryFragment : Fragment() {
             "men's clothing" -> binding.imgHome.setImageResource(R.drawable.px_men_clothing)
             "women's clothing" -> binding.imgHome.setImageResource(R.drawable.px_women_clothing)
         }
+    }
+
+    override fun onProductClick(product: Product) {
+        val action = CategoryFragmentDirections.actionCategoryFragmentToProductFragment(product)
+        findNavController().navigate(action)
+    }
+
+    override fun addToCart(product: Product) {
+        viewModel.addToCart(product)
+        Snackbar.make(requireView(), "${product.title} added to cart!", Snackbar.LENGTH_SHORT).show()
     }
 
 }
