@@ -72,7 +72,7 @@
                     android:layout_marginBottom="1dp"
                     app:backgroundTint="#049255"
                     app:fabSize="mini"
-                    app:srcCompat="@drawable/ic_add_24"
+                    app:srcCompat="@drawable/ic_add_cart"
                     app:tint="@android:color/white" />
             </RelativeLayout>
 
