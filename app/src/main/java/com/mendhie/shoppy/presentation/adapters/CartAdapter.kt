@@ -45,11 +45,6 @@ class CartAdapter(val viewModel: CartViewModel) : RecyclerView.Adapter<CartAdapt
                 .into(binding.imgIcon)
 
             binding.imgAdd.setOnClickListener{
-                /*cart.quantity += 1
-                val amount = cart.quantity* price
-                binding.txtQuantity.text = cart.quantity.toString()
-                binding.txtPrice.text = String.format("\$%.2f", amount)*/
-
                 viewModel.increment(cart.productId)
 
             }
@@ -60,11 +55,6 @@ class CartAdapter(val viewModel: CartViewModel) : RecyclerView.Adapter<CartAdapt
             }
 
             binding.imgRemove.setOnClickListener{
-                /*cart.quantity -= 1
-                val amount = cart.quantity* price
-                binding.txtQuantity.text = cart.quantity.toString()
-                binding.txtPrice.text = String.format("\$%.2f", amount)*/
-
                 viewModel.removeItem(cart.productId)
 
             }
