@@ -17,6 +17,8 @@ room = "2.6.1"
 retrofit = "2.9.0"
 ksp = "1.9.0-1.0.13"
 glide = "4.11.0"
+jetbrainsKotlinJvm = "1.9.24"
+gson = "2.11.0"
 
 
 [libraries]
@@ -39,7 +41,7 @@ retrofit = {group = "com.squareup.retrofit2", name = "retrofit", version.ref = "
 retrofit-converter-gson = {group = "com.squareup.retrofit2", name = "converter-gson", version.ref = "retrofit"}
 glide = {group = "com.github.bumptech.glide", name = "glide", version.ref = "glide"}
 glide-compiler = {group = "com.github.bumptech.glide", name = "compiler", version.ref = "glide"}
-
+gson = {group = "com.google.code.gson", name = "gson", version.ref = "gson"}
 navigation-fragment-ktx = {group = "androidx.navigation", name = "navigation-fragment-ktx", version.ref = "navigation"}
 navigation-ui-ktx = {group = "androidx.navigation", name = "navigation-ui-ktx", version.ref = "navigation"}
 
@@ -49,4 +51,6 @@ jetbrains-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = 
 hilt = {id = "com.google.dagger.hilt.android", version.ref = "hilt"}
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp"}
 navigation-safeargs = { id = "androidx.navigation.safeargs", version.ref = "safeArgs" }
+jetbrains-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "jetbrainsKotlinJvm" }
+android-library = { id = "com.android.library", version.ref = "agp" }
 

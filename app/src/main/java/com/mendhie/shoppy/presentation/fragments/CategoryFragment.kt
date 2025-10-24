@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.GridLayoutManager
 import com.google.android.material.snackbar.Snackbar
 import com.mendhie.shoppy.R
 import com.mendhie.shoppy.databinding.FragmentCategoryBinding
-import com.mendhie.shoppy.domain.models.Product
+import com.mendhie.domain.models.Product
 import com.mendhie.shoppy.presentation.adapters.ProductsAdapter
 import com.mendhie.shoppy.presentation.viewmodels.ProductViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -59,7 +59,7 @@ class CategoryFragment : Fragment(), ProductsAdapter.ProductListener {
         }
     }
 
-    private fun updateProducts(products: List<Product>){
+    private fun updateProducts(products: List<com.mendhie.domain.models.Product>){
         adapter.updateProducts(products)
     }
 
@@ -72,12 +72,12 @@ class CategoryFragment : Fragment(), ProductsAdapter.ProductListener {
         }
     }
 
-    override fun onProductClick(product: Product) {
+    override fun onProductClick(product: com.mendhie.domain.models.Product) {
         val action = CategoryFragmentDirections.actionCategoryFragmentToProductFragment(product)
         findNavController().navigate(action)
     }
 
-    override fun addToCart(product: Product) {
+    override fun addToCart(product: com.mendhie.domain.models.Product) {
         viewModel.addToCart(product)
         Snackbar.make(requireView(), "${product.title} added to cart!", Snackbar.LENGTH_SHORT).show()
     }

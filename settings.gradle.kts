@@ -21,3 +21,8 @@ dependencyResolutionManagement {
 
 rootProject.name = "Shoppy"
 include(":app")
+include(":features:cart")
+include(":core:storage")
+include(":core:domain")
+include(":core:networking")
+include(":core:data")

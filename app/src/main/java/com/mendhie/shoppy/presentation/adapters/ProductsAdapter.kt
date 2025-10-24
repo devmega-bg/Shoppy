@@ -5,11 +5,11 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.mendhie.shoppy.databinding.ItemProductBinding
-import com.mendhie.shoppy.domain.models.Product
+import com.mendhie.domain.models.Product
 import java.util.Locale
 
 class ProductsAdapter(val productListener: ProductListener) : RecyclerView.Adapter<ProductsAdapter.ProductItemViewHolder>() {
-    var products = listOf<Product>()
+    var products = listOf<com.mendhie.domain.models.Product>()
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ProductItemViewHolder {
         val binding = ItemProductBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -22,13 +22,13 @@ class ProductsAdapter(val productListener: ProductListener) : RecyclerView.Adapt
 
     override fun getItemCount(): Int = products.size
 
-    fun updateProducts(updatedList: List<Product>){
+    fun updateProducts(updatedList: List<com.mendhie.domain.models.Product>){
         products = updatedList
         notifyDataSetChanged()
     }
 
     inner class ProductItemViewHolder(val binding: ItemProductBinding): RecyclerView.ViewHolder(binding.root){
-        fun bindView(product:Product, position: Int){
+        fun bindView(product: com.mendhie.domain.models.Product, position: Int){
             binding.root.setOnClickListener {
                 productListener.onProductClick(product)
             }
@@ -50,8 +50,8 @@ class ProductsAdapter(val productListener: ProductListener) : RecyclerView.Adapt
     }
 
     interface ProductListener {
-        fun onProductClick(product: Product)
+        fun onProductClick(product: com.mendhie.domain.models.Product)
 
-        fun addToCart(product: Product)
+        fun addToCart(product: com.mendhie.domain.models.Product)
     }
 }

@@ -6,9 +6,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.bumptech.glide.Glide
-import com.mendhie.shoppy.R
 import com.mendhie.shoppy.databinding.FragmentProductBinding
-import com.mendhie.shoppy.domain.models.Product
+import com.mendhie.domain.models.Product
 
 
 class ProductFragment : Fragment() {
@@ -30,10 +29,10 @@ class ProductFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val product = arguments?.getParcelable<Product>("product")
+        val product = arguments?.getParcelable<com.mendhie.domain.models.Product>("product")
         product?.let { bindProduct(it) }
     }
-    private fun bindProduct(product: Product) {
+    private fun bindProduct(product: com.mendhie.domain.models.Product) {
         binding.apply {
 
             Glide.with(binding.root.context)

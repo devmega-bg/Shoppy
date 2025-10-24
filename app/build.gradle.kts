@@ -43,7 +43,10 @@ android {
 }
 
 dependencies {
-
+    implementation(project(":core:storage"))
+    implementation(project(":core:domain"))
+    implementation(project(":core:data"))
+    implementation(project(":core:networking"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)

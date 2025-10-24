@@ -39,6 +39,6 @@
         tools:layout="@layout/fragment_product" >
         <argument
             android:name="product"
-            app:argType="com.mendhie.shoppy.domain.models.Product" />
+            app:argType="com.mendhie.domain.models.Product" />
     </fragment>
 </navigation>

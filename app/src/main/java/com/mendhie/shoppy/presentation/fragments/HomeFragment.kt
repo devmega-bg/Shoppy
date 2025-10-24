@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.GridLayoutManager
 import com.mendhie.shoppy.R
 import com.mendhie.shoppy.presentation.adapters.CategoriesAdapter
 import com.mendhie.shoppy.databinding.FragmentHomeBinding
-import com.mendhie.shoppy.domain.models.Category
+import com.mendhie.domain.models.Category
 import com.mendhie.shoppy.presentation.viewmodels.ProductViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -48,7 +48,7 @@ class HomeFragment : Fragment(), CategoriesAdapter.CategoryListener {
         }
     }
 
-    private fun updateCategories(categories: List<Category>) {
+    private fun updateCategories(categories: List<com.mendhie.domain.models.Category>) {
         adapter.updateCategories(categories)
     }
 

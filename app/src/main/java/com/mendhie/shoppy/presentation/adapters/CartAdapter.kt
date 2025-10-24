@@ -5,14 +5,12 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.mendhie.shoppy.databinding.ItemCartBinding
-import com.mendhie.shoppy.domain.models.Cart
-import com.mendhie.shoppy.domain.models.CartProduct
-import com.mendhie.shoppy.domain.models.Product
+import com.mendhie.domain.models.CartProduct
 import com.mendhie.shoppy.presentation.viewmodels.CartViewModel
 
 class CartAdapter(val viewModel: CartViewModel) : RecyclerView.Adapter<CartAdapter.CartItemViewHolder>() {
     private val TAG = "CartAdapt"
-    private var carts = listOf<CartProduct>()
+    private var carts = listOf<com.mendhie.domain.models.CartProduct>()
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CartItemViewHolder {
         val binding = ItemCartBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -25,7 +23,7 @@ class CartAdapter(val viewModel: CartViewModel) : RecyclerView.Adapter<CartAdapt
 
     override fun getItemCount(): Int = carts.size
 
-    fun updateCarts(updatedList: List<CartProduct>){
+    fun updateCarts(updatedList: List<com.mendhie.domain.models.CartProduct>){
         carts = updatedList
         notifyDataSetChanged()
     }
@@ -33,7 +31,7 @@ class CartAdapter(val viewModel: CartViewModel) : RecyclerView.Adapter<CartAdapt
     inner class CartItemViewHolder(val binding: ItemCartBinding): RecyclerView.ViewHolder(binding.root){
         var price = 0.0
 
-        fun bindView(cart: CartProduct){
+        fun bindView(cart: com.mendhie.domain.models.CartProduct){
 
             binding.txtQuantity.text = cart.quantity.toString()
             price = cart.price

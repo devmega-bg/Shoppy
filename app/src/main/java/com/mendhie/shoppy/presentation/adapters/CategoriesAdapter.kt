@@ -5,11 +5,11 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.mendhie.shoppy.R
 import com.mendhie.shoppy.databinding.ItemCategoryBinding
-import com.mendhie.shoppy.domain.models.Category
+import com.mendhie.domain.models.Category
 import java.util.Locale
 
 class CategoriesAdapter(private val listener: CategoryListener): RecyclerView.Adapter<CategoriesAdapter.CategoryItemViewHolder>() {
-    var categories = listOf<Category>()
+    var categories = listOf<com.mendhie.domain.models.Category>()
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CategoryItemViewHolder {
         val binding = ItemCategoryBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -22,7 +22,7 @@ class CategoriesAdapter(private val listener: CategoryListener): RecyclerView.Ad
 
     override fun getItemCount(): Int = categories.size
 
-    fun updateCategories(updatedList: List<Category>){
+    fun updateCategories(updatedList: List<com.mendhie.domain.models.Category>){
         categories = updatedList
         notifyDataSetChanged()
     }

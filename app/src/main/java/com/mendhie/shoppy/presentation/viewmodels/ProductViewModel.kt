@@ -2,9 +2,8 @@ package com.mendhie.shoppy.presentation.viewmodels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mendhie.shoppy.domain.models.Product
-import com.mendhie.shoppy.domain.repositories.CartRepository
-import com.mendhie.shoppy.domain.repositories.StoreRepository
+import com.mendhie.domain.repositories.CartRepository
+import com.mendhie.domain.repositories.StoreRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -16,7 +15,7 @@ class ProductViewModel @Inject constructor(private val repo: StoreRepository, pr
 
     fun getProducts(category: String) = repo.getProducts(category)
 
-    fun addToCart(product: Product) {
+    fun addToCart(product: com.mendhie.domain.models.Product) {
         viewModelScope.launch {
             cartRepository.addProductToCart(product)
         }

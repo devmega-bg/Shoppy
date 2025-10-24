@@ -8,8 +8,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mendhie.shoppy.databinding.FragmentCartBinding
-import com.mendhie.shoppy.domain.models.Cart
-import com.mendhie.shoppy.domain.models.CartProduct
+import com.mendhie.domain.models.CartProduct
 import com.mendhie.shoppy.presentation.adapters.CartAdapter
 import com.mendhie.shoppy.presentation.viewmodels.CartViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -46,7 +45,7 @@ class CartFragment : Fragment() {
         viewModel.loadCart()
     }
 
-    private fun updateTotalPrice(carts: List<CartProduct>) {
+    private fun updateTotalPrice(carts: List<com.mendhie.domain.models.CartProduct>) {
         val total = carts.sumOf { it.price * it.quantity }
         //binding.tvTotalPrice.text = "Total: $${String.format("%.2f", total)}"
     }
