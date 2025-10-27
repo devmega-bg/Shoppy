@@ -43,16 +43,14 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:storage"))
     implementation(project(":core:domain"))
     implementation(project(":core:data"))
-    implementation(project(":core:networking"))
+    implementation(project(":features:cart"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
-
 
     // Lifecycle components
     implementation(libs.lifecycle.viewmodel)
@@ -61,15 +59,6 @@ dependencies {
     // Hilt dependencies
     implementation(libs.hilt)
     ksp(libs.hilt.ksp)
-
-    // Room components
-    implementation(libs.room)
-    ksp(libs.room.ksp)
-
-    // Retrofit
-    implementation(libs.retrofit)
-    implementation(libs.retrofit.converter.gson)
-
 
     //Glide
     implementation(libs.glide)

@@ -15,7 +15,7 @@
     </fragment>
     <fragment
         android:id="@+id/navCart"
-        android:name="com.mendhie.shoppy.presentation.fragments.CartFragment"
+        android:name="com.mendhie.cart.fragments.CartFragment"
         android:label="fragment_cart"
         tools:layout="@layout/fragment_cart" />
     <fragment

@@ -1,12 +1,11 @@
-package com.mendhie.shoppy.presentation.adapters
+package com.mendhie.cart.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.mendhie.shoppy.databinding.ItemCartBinding
-import com.mendhie.domain.models.CartProduct
-import com.mendhie.shoppy.presentation.viewmodels.CartViewModel
+import com.mendhie.cart.databinding.ItemCartBinding
+import com.mendhie.cart.viewmodels.CartViewModel
 
 class CartAdapter(val viewModel: CartViewModel) : RecyclerView.Adapter<CartAdapter.CartItemViewHolder>() {
     private val TAG = "CartAdapt"

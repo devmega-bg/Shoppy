@@ -1,4 +1,4 @@
-package com.mendhie.shoppy.presentation.viewmodels
+package com.mendhie.cart.viewmodels
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
