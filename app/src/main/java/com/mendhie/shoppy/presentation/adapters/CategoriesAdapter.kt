@@ -5,7 +5,6 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.mendhie.shoppy.R
 import com.mendhie.shoppy.databinding.ItemCategoryBinding
-import com.mendhie.domain.models.Category
 import java.util.Locale
 
 class CategoriesAdapter(private val listener: CategoryListener): RecyclerView.Adapter<CategoriesAdapter.CategoryItemViewHolder>() {
@@ -44,10 +43,10 @@ class CategoriesAdapter(private val listener: CategoryListener): RecyclerView.Ad
 
         fun setIconImage(name: String){
             when(name){
-                "electronics" -> binding.imgIcon.setImageResource(R.drawable.px_electronics)
-                "jewelery" -> binding.imgIcon.setImageResource(R.drawable.px_jewelry)
-                "men's clothing" -> binding.imgIcon.setImageResource(R.drawable.px_men_clothing)
-                "women's clothing" -> binding.imgIcon.setImageResource(R.drawable.px_women_clothing)
+                "electronics" -> binding.imgIcon.setImageResource(com.mendhie.product.R.drawable.px_electronics)
+                "jewelery" -> binding.imgIcon.setImageResource(com.mendhie.product.R.drawable.px_jewelry)
+                "men's clothing" -> binding.imgIcon.setImageResource(com.mendhie.product.R.drawable.px_men_clothing)
+                "women's clothing" -> binding.imgIcon.setImageResource(com.mendhie.product.R.drawable.px_women_clothing)
             }
         }
 

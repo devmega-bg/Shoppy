@@ -6,14 +6,14 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.os.bundleOf
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import com.mendhie.shoppy.R
 import com.mendhie.shoppy.presentation.adapters.CategoriesAdapter
 import com.mendhie.shoppy.databinding.FragmentHomeBinding
-import com.mendhie.domain.models.Category
-import com.mendhie.shoppy.presentation.viewmodels.ProductViewModel
+import com.mendhie.shoppy.presentation.viewmodels.HomeViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -21,7 +21,7 @@ class HomeFragment : Fragment(), CategoriesAdapter.CategoryListener {
     private val _tag = "HomeFrag"
     lateinit var binding: FragmentHomeBinding
     private lateinit var adapter: CategoriesAdapter
-    private val viewModel: ProductViewModel by viewModels()
+    private val viewModel: HomeViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -56,6 +56,9 @@ class HomeFragment : Fragment(), CategoriesAdapter.CategoryListener {
         val bundle = Bundle().apply {
             putString("CATEGORY", category)
         }
-        findNavController().navigate(R.id.action_navHome_to_categoryFragment, bundle)
+        findNavController().navigate(
+            com.mendhie.product.R.id.product_nav_graph,
+            bundle
+        )
     }
 }

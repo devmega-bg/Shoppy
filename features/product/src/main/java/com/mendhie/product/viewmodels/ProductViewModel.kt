@@ -1,4 +1,4 @@
-package com.mendhie.shoppy.presentation.viewmodels
+package com.mendhie.product.viewmodels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

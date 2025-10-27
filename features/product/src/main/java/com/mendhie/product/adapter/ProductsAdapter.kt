@@ -1,11 +1,10 @@
-package com.mendhie.shoppy.presentation.adapters
+package com.mendhie.product.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.mendhie.shoppy.databinding.ItemProductBinding
-import com.mendhie.domain.models.Product
+import com.mendhie.product.databinding.ItemProductBinding
 import java.util.Locale
 
 class ProductsAdapter(val productListener: ProductListener) : RecyclerView.Adapter<ProductsAdapter.ProductItemViewHolder>() {

@@ -1,4 +1,4 @@
-package com.mendhie.shoppy.presentation.fragments
+package com.mendhie.product.fragments
 
 import android.os.Bundle
 import android.util.Log
@@ -10,11 +10,10 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import com.google.android.material.snackbar.Snackbar
-import com.mendhie.shoppy.R
-import com.mendhie.shoppy.databinding.FragmentCategoryBinding
-import com.mendhie.domain.models.Product
-import com.mendhie.shoppy.presentation.adapters.ProductsAdapter
-import com.mendhie.shoppy.presentation.viewmodels.ProductViewModel
+import com.mendhie.product.R
+import com.mendhie.product.adapter.ProductsAdapter
+import com.mendhie.product.databinding.FragmentCategoryBinding
+import com.mendhie.product.viewmodels.ProductViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

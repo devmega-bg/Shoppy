@@ -1,11 +1,11 @@
-package com.mendhie.shoppy.presentation.fragments
+package com.mendhie.product.fragments
 
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.mendhie.shoppy.R
+import com.mendhie.product.R
 
 
 class ProductDetailsFragment : Fragment() {
