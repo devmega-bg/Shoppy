@@ -12,9 +12,7 @@ import androidx.navigation.fragment.findNavController
 import com.mendhie.account.R
 import com.mendhie.account.databinding.FragmentAccountBinding
 import com.mendhie.account.viewmodels.UserViewModel
-import com.mendhie.data.managers.AuthManager
 import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class AccountFragment : Fragment() {
@@ -48,12 +46,6 @@ class AccountFragment : Fragment() {
                     .setPopUpTo(findNavController().graph.id, true)
                     .build()
             )
-        }
-    }
-
-    companion object{
-        interface UserActivity{
-            fun logout()
         }
     }
 }

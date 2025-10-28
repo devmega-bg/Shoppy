@@ -27,4 +27,5 @@ interface StoreRepository {
 
     fun getLoginData(): MutableLiveData<com.mendhie.domain.models.LoginResponse>
 
+    fun resetLogin()
 }

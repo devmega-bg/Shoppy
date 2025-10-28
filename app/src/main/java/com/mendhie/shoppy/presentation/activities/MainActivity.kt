@@ -2,21 +2,20 @@ package com.mendhie.shoppy.presentation.activities
 
 import android.os.Bundle
 import android.view.View
-import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.fragment.app.viewModels
+import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.findNavController
 import androidx.navigation.ui.NavigationUI
-import com.mendhie.account.viewmodels.UserViewModel
+import com.mendhie.account.interfaces.AuthListener
 import com.mendhie.shoppy.R
 import com.mendhie.shoppy.databinding.ActivityMainBinding
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-class MainActivity : AppCompatActivity() {
+class MainActivity : AppCompatActivity(), AuthListener {
     private lateinit var binding: ActivityMainBinding
-    private val viewModel: UserViewModel by viewModels()
+    private lateinit var navController: NavController
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,20 +23,8 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        val navController = findNavController(R.id.nav_host_fragment_content_main)
+        navController = findNavController(R.id.nav_host_fragment_content_main)
         NavigationUI.setupWithNavController(binding.navMain, navController)
-
-        viewModel.userLoggedIn.observe(this){state->
-            if(state){
-                navController.navigate(
-                    R.id.navHome,
-                    null,
-                    NavOptions.Builder()
-                        .setPopUpTo(R.id.nav_graph, true)
-                        .build()
-                )
-            }
-        }
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
@@ -55,5 +42,19 @@ class MainActivity : AppCompatActivity() {
 
     private fun showBottomNav() {
         binding.navMain.visibility = View.VISIBLE
+    }
+
+    override fun logout() {
+
+    }
+
+    override fun login() {
+        navController.navigate(
+            R.id.navHome,
+            null,
+            NavOptions.Builder()
+                .setPopUpTo(R.id.nav_graph, true)
+                .build()
+        )
     }
 }

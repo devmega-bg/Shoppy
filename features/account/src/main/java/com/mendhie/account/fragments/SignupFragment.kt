@@ -1,5 +1,6 @@
 package com.mendhie.account.fragments
 
+import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -9,12 +10,10 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.mendhie.account.databinding.FragmentSignupBinding
+import com.mendhie.account.interfaces.AuthListener
 import com.mendhie.account.viewmodels.UserViewModel
 import com.mendhie.data.managers.AuthManager
-import com.mendhie.domain.models.AddressFull
-import com.mendhie.domain.models.Geolocation
 import com.mendhie.domain.models.Name
-import com.mendhie.domain.models.User
 import com.mendhie.domain.models.UserFull
 import com.mendhie.domain.models.UserResponse
 import dagger.hilt.android.AndroidEntryPoint
@@ -30,6 +29,17 @@ class SignupFragment : Fragment() {
 
     private val tag = "SignupFrag"
 
+    private var authListener: AuthListener? = null
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        if (context is AuthListener) {
+            authListener = context
+        } else {
+            throw RuntimeException("$context must implement OnLogoutListener")
+        }
+    }
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -44,7 +54,9 @@ class SignupFragment : Fragment() {
         binding.btnSignup.setOnClickListener { signup() }
 
         viewModel.userResponse.observe(viewLifecycleOwner) { userResponse ->
-            updateStatus(userResponse)
+            userResponse?.let {response->
+                updateStatus(response)
+            }
         }
     }
 
@@ -91,19 +103,26 @@ class SignupFragment : Fragment() {
     }
 
     private fun updateStatus(userResponse: UserResponse) {
-        if (userResponse.code == 200) {
+        if (userResponse.code == 200 || userResponse.code == 201) {
             introManager.setSignup(true)
             introManager.setLogin(true)
             Toast.makeText(requireContext(), "Signup Successful", Toast.LENGTH_SHORT).show()
-            viewModel.loginUser()
+            authListener?.login()
         } else {
             Log.i(tag, "Signup failed: $userResponse")
             Toast.makeText(requireContext(), userResponse.message, Toast.LENGTH_SHORT).show()
         }
+        viewModel.resetLogin()
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
     }
+
+    override fun onDetach() {
+        super.onDetach()
+        authListener = null
+    }
+
 }

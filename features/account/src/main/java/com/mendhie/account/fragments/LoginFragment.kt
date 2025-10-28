@@ -1,5 +1,6 @@
 package com.mendhie.account.fragments
 
+import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -9,9 +10,9 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import com.google.android.material.snackbar.Snackbar
 import com.mendhie.account.R
 import com.mendhie.account.databinding.FragmentLoginBinding
+import com.mendhie.account.interfaces.AuthListener
 import com.mendhie.account.viewmodels.UserViewModel
 import com.mendhie.data.managers.AuthManager
 import com.mendhie.domain.models.LoginDetails
@@ -29,6 +30,17 @@ class LoginFragment : Fragment() {
     lateinit var introManager: AuthManager
     private val tag = "LoginFrag"
 
+    private var authListener: AuthListener? = null
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        if (context is AuthListener) {
+            authListener = context
+        } else {
+            throw RuntimeException("$context must implement OnLogoutListener")
+        }
+    }
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -41,25 +53,31 @@ class LoginFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.btnLogin.setOnClickListener { login() }
+        if(introManager.signup()){
+
+        }
         binding.txtSignup.setOnClickListener {
             findNavController().navigate(R.id.action_loginFragment_to_signupFragment)
         }
 
         viewModel.loginResponse.observe(viewLifecycleOwner) { loginResponse ->
-            updateStatus(loginResponse)
+            loginResponse?.let {response->
+                updateStatus(response)
+            }
         }
     }
 
     private fun updateStatus(loginResponse: LoginResponse) {
         binding.btnLogin.isEnabled = true
-        if (loginResponse.code == 200) {
-            introManager.setLogin(true)
+        if (loginResponse.code == 200 || loginResponse.code == 201) {
             Toast.makeText(requireContext(), "Login successful", Toast.LENGTH_SHORT).show()
-            viewModel.loginUser()
+            introManager.setLogin(true)
+            authListener?.login()
         } else {
             Log.i(tag, "Auth failed: $loginResponse")
-            Toast.makeText(requireContext(), "${loginResponse.code}: ${loginResponse.message}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), "${loginResponse.code}: Login Failed", Toast.LENGTH_SHORT).show()
         }
+        viewModel.resetLogin()
     }
 
     private fun login() {
@@ -87,5 +105,10 @@ class LoginFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    override fun onDetach() {
+        super.onDetach()
+        authListener = null
     }
 }
