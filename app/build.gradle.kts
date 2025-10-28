@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.navigation.safeargs)
     id("kotlin-parcelize")
+    id ("com.getkeepsafe.dexcount")
 }
 
 android {
