@@ -57,7 +57,7 @@ class HomeFragment : Fragment(), CategoriesAdapter.CategoryListener {
             putString("CATEGORY", category)
         }
         findNavController().navigate(
-            com.mendhie.product.R.id.product_nav_graph,
+            com.mendhie.product.R.id.nav_graph_product,
             bundle
         )
     }

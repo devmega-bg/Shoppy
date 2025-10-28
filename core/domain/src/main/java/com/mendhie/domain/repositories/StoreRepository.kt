@@ -23,6 +23,8 @@ interface StoreRepository {
 
     fun getUserData(): MutableLiveData<com.mendhie.domain.models.UserResponse>
 
+    fun logout()
+
     fun getLoginData(): MutableLiveData<com.mendhie.domain.models.LoginResponse>
 
 }

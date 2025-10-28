@@ -8,27 +8,20 @@ import com.google.gson.annotations.SerializedName
 data class User(
     @PrimaryKey
     val _id: String,
-    @Embedded val address: Address,
     val email: String,
     val username: String,
-    @Embedded var name: Name,
-    val phone: String
+    val phone: String?,
+    @Embedded
+    var name: Name?
 )
 
 data class UserFull(
-    val address: AddressFull,
+    val id: String = "DEFAULT",
     val email: String,
     val username: String,
     val password: String,
     val name: Name,
     val phone: String
-)
-
-data class UserShort(
-    val email: String,
-    val username: String,
-    val password: String,
-    val name: Name
 )
 
 data class Name(

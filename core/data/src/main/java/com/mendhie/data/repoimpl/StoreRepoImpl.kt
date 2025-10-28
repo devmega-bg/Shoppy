@@ -23,12 +23,12 @@ class StoreRepoImpl @Inject constructor(val dao: ShoppyDao, val scope: Coroutine
             Callback<com.mendhie.domain.models.LoginAuth> {
             override fun onResponse(call: Call<com.mendhie.domain.models.LoginAuth>, response: Response<com.mendhie.domain.models.LoginAuth>) {
                 if(response.code()==200 && !response.body()!!.token.isEmpty()){
-                    Log.i(TAG, "onResponse:200 auth- ${response.body()}")
+                    Log.i(TAG, "onResponse: auth- $response")
                     _loginData.value =
                         com.mendhie.domain.models.LoginResponse(200, response.body()!!.token)
                 }
                 else{
-                    Log.i(TAG, "onResponse:401 auth- ${response.body()}")
+                    Log.i(TAG, "onResponse: auth- $response")
                     _loginData.value = com.mendhie.domain.models.LoginResponse(
                         response.code(),
                         response.message()
@@ -48,7 +48,7 @@ class StoreRepoImpl @Inject constructor(val dao: ShoppyDao, val scope: Coroutine
         com.mendhie.networking.StoreApi.storeApi.createUser(user).enqueue(object :
             Callback<com.mendhie.domain.models.User> {
             override fun onResponse(call: Call<com.mendhie.domain.models.User>, response: Response<com.mendhie.domain.models.User>) {
-                if(response.code()==200){
+                if(response.code()==200 || response.code()==201){
                     val body = response.body()!!
                     body.name = user.name
                     scope.launch {
@@ -57,8 +57,8 @@ class StoreRepoImpl @Inject constructor(val dao: ShoppyDao, val scope: Coroutine
                     _userData.value = com.mendhie.domain.models.UserResponse(200, "OK", body)
                     Log.i(TAG, "onResponse:200 auth- ${response.body()}")
                 }
-                else if(response.code()==401){
-                    Log.i(TAG, "onResponse:401 auth- ${response.body()}")
+                else{
+                    Log.i(TAG, "onResponse:401 auth- ${response}")
                     _userData.value = com.mendhie.domain.models.UserResponse(
                         401,
                         response.body().toString(),
@@ -78,6 +78,8 @@ class StoreRepoImpl @Inject constructor(val dao: ShoppyDao, val scope: Coroutine
     override fun getUserFromDb(): LiveData<com.mendhie.domain.models.User> {
         return dao.getUser()
     }
+
+
 
     override fun getCategories(): LiveData<List<com.mendhie.domain.models.Category>> {
         com.mendhie.networking.StoreApi.storeApi.getCategories().enqueue(object : Callback<List<String>> {
@@ -130,6 +132,12 @@ class StoreRepoImpl @Inject constructor(val dao: ShoppyDao, val scope: Coroutine
 
     override fun getUserData(): MutableLiveData<com.mendhie.domain.models.UserResponse> {
         return _userData
+    }
+
+    override fun logout() {
+        scope.launch {
+            dao.deleteUser()
+        }
     }
 
     override fun getLoginData(): MutableLiveData<com.mendhie.domain.models.LoginResponse> {

@@ -45,6 +45,7 @@ android {
 dependencies {
     implementation(project(":core:domain"))
     implementation(project(":core:data"))
+    implementation(project(":features:account"))
     implementation(project(":features:cart"))
     implementation(project(":features:product"))
     implementation(project(":features:home"))

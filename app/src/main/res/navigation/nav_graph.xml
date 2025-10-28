@@ -3,8 +3,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/navHome">
-    <include app:graph="@navigation/product_nav_graph" />
+    app:startDestination="@id/splashFragment">
+    <include app:graph="@navigation/nav_graph_product" />
+    <include app:graph="@navigation/nav_graph_auth" />
     <fragment
         android:id="@+id/navHome"
         android:name="com.mendhie.shoppy.presentation.fragments.HomeFragment"
@@ -13,7 +14,7 @@
 
         <action
             android:id="@+id/action_homeFragment_to_product_nav_graph"
-            app:destination="@id/product_nav_graph" />
+            app:destination="@id/nav_graph_product" />
     </fragment>
     <fragment
         android:id="@+id/navCart"
@@ -22,7 +23,23 @@
         tools:layout="@layout/fragment_cart" />
     <fragment
         android:id="@+id/navAccount"
-        android:name="com.mendhie.shoppy.presentation.fragments.AccountFragment"
+        android:name="com.mendhie.account.fragments.AccountFragment"
         android:label="fragment_account"
         tools:layout="@layout/fragment_cart" />
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.mendhie.shoppy.presentation.fragments.SplashFragment"
+        android:label="SplashFragment"
+        tools:layout="@layout/fragment_splash" >
+        <action
+            android:id="@+id/action_splashFragment_to_navHome"
+            app:destination="@id/navHome"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_splashFragment_to_auth_nav_graph"
+            app:destination="@id/nav_graph_auth"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
 </navigation>
