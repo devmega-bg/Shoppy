@@ -30,19 +30,24 @@ class StoreRepoImpl @Inject constructor(val dao: ShoppyDao, val scope: Coroutine
         StoreApi.storeApi.login(loginDetails).enqueue(object :
             Callback<LoginAuth> {
             override fun onResponse(call: Call<LoginAuth>, response: Response<LoginAuth>) {
-                if(response.code()==200 && !response.body()!!.token.isEmpty()){
-                    Log.i(TAG, "onResponse:200 auth- ${response.body()}")
-                    _loginData.value = LoginResponse(200, response.body()!!.token)
+                if(response.code()==200 && response.body()!!.token.isNotEmpty()){
+                    Log.i(TAG, "onResponse: auth- $response")
+                    _loginData.value =
+                        LoginResponse(200, response.body()!!.token)
                 }
                 else{
-                    Log.i(TAG, "onResponse:401 auth- ${response.body()}")
-                    _loginData.value = LoginResponse(response.code(), response.message())
+                    Log.i(TAG, "onResponse: auth- $response")
+                    _loginData.value = LoginResponse(
+                        response.code(),
+                        response.message()
+                    )
                 }
             }
 
             override fun onFailure(call: Call<LoginAuth>, t: Throwable) {
                 Log.d(TAG, "onFailure: ${t.localizedMessage}")
-                _loginData.value = LoginResponse(404, t.localizedMessage!!.toString())
+                _loginData.value =
+                    LoginResponse(404, t.localizedMessage!!.toString())
             }
         })
     }
@@ -51,24 +56,28 @@ class StoreRepoImpl @Inject constructor(val dao: ShoppyDao, val scope: Coroutine
         StoreApi.storeApi.createUser(user).enqueue(object :
             Callback<User> {
             override fun onResponse(call: Call<User>, response: Response<User>) {
-                if(response.code()==200){
+                if(response.code()==200 || response.code()==201){
                     val body = response.body()!!
                     body.name = user.name
                     scope.launch {
-                        dao.insertUser(body)
+                        dao.insertUser(User(user.id, user.email, user.username, null, user.name))
                     }
                     _userData.value = UserResponse(200, "OK", body)
                     Log.i(TAG, "onResponse:200 auth- ${response.body()}")
                 }
-                else if(response.code()==401){
-                    Log.i(TAG, "onResponse:401 auth- ${response.body()}")
-                    _userData.value = UserResponse(401, response.body().toString(), null)
+                else{
+                    Log.i(TAG, "onResponse:401 auth- ${response}")
+                    _userData.value = UserResponse(
+                        401,
+                        response.body().toString(),
+                        null
+                    )
                 }
             }
             override fun onFailure(call: Call<User>, t: Throwable) {
-                //binding.btnLogin.isEnabled = true
                 Log.d(TAG, "onFailure: ${t.localizedMessage}")
-                _userData.value = UserResponse(404, t.localizedMessage!!, null)
+                _userData.value =
+                    UserResponse(404, t.localizedMessage!!, null)
             }
         })
     }
@@ -82,7 +91,11 @@ class StoreRepoImpl @Inject constructor(val dao: ShoppyDao, val scope: Coroutine
             override fun onResponse(call: Call<List<String>>, response: Response<List<String>>) {
                 Log.i(TAG, "onResponse: ${response.body()}")
                 if(response.body()!=null){
-                    val categories = response.body()!!.map { name -> Category(name) }
+                    val categories = response.body()!!.map { name ->
+                        Category(
+                            name
+                        )
+                    }
                     saveCategoriesToDb(categories)
                 }
             }
@@ -126,7 +139,18 @@ class StoreRepoImpl @Inject constructor(val dao: ShoppyDao, val scope: Coroutine
         return _userData
     }
 
+    override fun logout() {
+        scope.launch {
+            dao.deleteUser()
+        }
+    }
+
     override fun getLoginData(): MutableLiveData<LoginResponse> {
         return _loginData
+    }
+
+    override fun resetLogin() {
+        _userData.value = null
+        _loginData.value = null
     }
 }

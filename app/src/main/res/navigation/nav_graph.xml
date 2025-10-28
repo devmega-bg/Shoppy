@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/navHome">
+    app:startDestination="@id/splashFragment">
     <fragment
         android:id="@+id/navHome"
         android:name="com.mendhie.shoppy.presentation.fragments.HomeFragment"
@@ -22,7 +22,11 @@
         android:id="@+id/navAccount"
         android:name="com.mendhie.shoppy.presentation.fragments.AccountFragment"
         android:label="fragment_account"
-        tools:layout="@layout/fragment_cart" />
+        tools:layout="@layout/fragment_cart" >
+        <action
+            android:id="@+id/action_navAccount_to_loginFragment"
+            app:destination="@id/loginFragment" />
+    </fragment>
     <fragment
         android:id="@+id/categoryFragment"
         android:name="com.mendhie.shoppy.presentation.fragments.CategoryFragment"
@@ -40,5 +44,31 @@
         <argument
             android:name="product"
             app:argType="com.mendhie.shoppy.domain.models.Product" />
+    </fragment>
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.mendhie.shoppy.presentation.fragments.LoginFragment"
+        android:label="fragment_login"
+        tools:layout="@layout/fragment_login" >
+        <action
+            android:id="@+id/action_loginFragment_to_signupFragment"
+            app:destination="@id/signupFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/signupFragment"
+        android:name="com.mendhie.shoppy.presentation.fragments.SignupFragment"
+        android:label="SignupFragment"
+        tools:layout="@layout/fragment_signup" />
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.mendhie.shoppy.presentation.fragments.SplashFragment"
+        android:label="SplashFragment"
+        tools:layout="@layout/fragment_splash"  >
+        <action
+            android:id="@+id/action_splashFragment_to_loginFragment"
+            app:destination="@id/loginFragment" />
+        <action
+            android:id="@+id/action_splashFragment_to_navHome"
+            app:destination="@id/navHome" />
     </fragment>
 </navigation>

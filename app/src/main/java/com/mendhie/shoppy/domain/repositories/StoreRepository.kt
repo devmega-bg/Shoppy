@@ -30,6 +30,10 @@ interface StoreRepository {
 
     fun getUserData(): MutableLiveData<UserResponse>
 
+    fun logout()
+
     fun getLoginData(): MutableLiveData<LoginResponse>
+
+    fun resetLogin()
 
 }
