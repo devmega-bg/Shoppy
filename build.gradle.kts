@@ -5,4 +5,5 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.navigation.safeargs) apply false
     alias(libs.plugins.hilt) apply false
+    id("com.getkeepsafe.dexcount") version "4.0.0"
 }
